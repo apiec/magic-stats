@@ -1,6 +1,4 @@
-﻿using System.Globalization;
-using System.Runtime.InteropServices.JavaScript;
-using CsvHelper;
+﻿using CsvHelper;
 using MagicStats.Api.Shared;
 using MagicStats.Persistence.EfCore.Context;
 using MagicStats.Persistence.EfCore.Entities;
@@ -25,9 +23,7 @@ public class ImportGamesFromCsv : IEndpoint
     {
         var stream = file.OpenReadStream();
         var streamReader = new StreamReader(stream);
-        var csvParser = new CsvParser(streamReader, CultureInfo.InvariantCulture);
-
-        var csvReader = new CsvReader(csvParser);
+        var csvReader = CsvReader.Create(stream);
         var records = new List<GameRecord>();
         await foreach (var record in csvReader.GetRecordsAsync<GameRecord>(ct))
         {
