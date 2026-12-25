@@ -116,7 +116,8 @@ public class ImportGamesFromCsv : IEndpoint
     }
 }
 
-internal record GameRecord(
+[CsvRecord]
+internal partial record GameRecord(
     DateTimeOffset Date,
     int Game,
     string Player,
