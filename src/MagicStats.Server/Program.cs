@@ -24,6 +24,13 @@ builder.Services.Configure<FormOptions>(options =>
     options.MultipartBodyLengthLimit = 200 * 1024 * 1024; // 200MBi for the scryfall input data
 });
 
+builder.Services.AddHttpClient<ScryfallApiClient>(client =>
+{
+    client.BaseAddress = new Uri("https://api.scryfall.com/");
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("MagicStats/1.0");
+    client.DefaultRequestHeaders.Accept.ParseAdd("application/json;q=0.9,*/*;q=0.8");
+});
+
 var app = builder.Build();
 
 app.UseHttpLogging();

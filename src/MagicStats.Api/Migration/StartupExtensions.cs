@@ -14,7 +14,7 @@ public static class StartupExtensions
             .DisableAntiforgery();
 
         endpoints.MapEndpoint<ImportGamesFromCsv>();
-        endpoints.MapEndpoint<ImportCardsFromScryfallJson>();
+        endpoints.MapEndpoint<ImportCardsFromScryfallApi>();
 
         return app;
     }
